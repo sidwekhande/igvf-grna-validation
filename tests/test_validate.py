@@ -503,30 +503,23 @@ def test_c2_coords_span_guides_clean():
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# C3 — per-group coordinate consistency
+# C3 (removed) — the validator must NOT impose a guide_id-prefix grouping rule
+#
+# The spec defines guide_id only as "unique name of the guide" and designates
+# intended_target_name as the grouping field for element-level analysis. Guides
+# that share a name prefix but target different elements are legitimate and must
+# not be flagged just because their per-guide target windows differ.
 # ══════════════════════════════════════════════════════════════════════════════
 
-def test_c3_per_guide_coords_flagged():
-    # Both guides in the same prefix group (GENE1_TSS) have coords that only
-    # cover their own position — neither spans the full group.
+def test_no_guide_prefix_grouping_check():
+    # Two guides share the prefix GENE1_TSS but target different elements, each
+    # correctly contained in its own target window. This is valid per spec and
+    # must produce no "span all guides" error.
     rows = [
         make_row(guide_id="GENE1_TSS_1", guide_start="1000", guide_end="1020",
                  intended_target_start="1000", intended_target_end="1020"),
         make_row(guide_id="GENE1_TSS_2", guide_start="1100", guide_end="1120",
                  intended_target_start="1100", intended_target_end="1120"),
-    ]
-    df = df_from(*rows)
-    issues = validate_df(df)
-    assert has_error(issues, "intended_target_start", "span all guides")
-
-
-def test_c3_per_group_coords_clean():
-    # Both guides share coords that span the entire group.
-    rows = [
-        make_row(guide_id="GENE1_TSS_1", guide_start="1000", guide_end="1020",
-                 intended_target_start="900", intended_target_end="1200"),
-        make_row(guide_id="GENE1_TSS_2", guide_start="1100", guide_end="1120",
-                 intended_target_start="900", intended_target_end="1200"),
     ]
     df = df_from(*rows)
     issues = validate_df(df)

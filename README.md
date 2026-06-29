@@ -48,7 +48,6 @@ python3 validate_grna_file.py <input_file.tsv.gz> --json-out problems.json
 | N3 | intended_target_name | Must be empty for `non-targeting` rows |
 | C1 | intended_target_chr/start/end | Non-empty for targeting rows |
 | C2 | intended_target_chr/start/end | Target window must contain the guide position (per-row check) |
-| C3 | intended_target_start/end | Target window must span all guides in a guide-prefix group (cross-row check) |
 | P1 | putative_target_genes | Required for `positive control` rows with a distal-type element |
 | D1 | description | Warns if column is absent or all-empty |
 
